@@ -28,8 +28,10 @@ repos:
       - id: detect-private-key
       - id: end-of-file-fixer
       - id: trailing-whitespace
-  - repo: https://github.com/pre-commit/mirrors-prettier
-    rev: v3.1.0
+  # pre-commit/mirrors-prettier is archived; rbubley's is its maintained
+  # successor (it has no v3.1.0).
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.1.1
     hooks:
       - id: prettier
   # The hooks overhead supplies, at the versions it pins: the commit message
