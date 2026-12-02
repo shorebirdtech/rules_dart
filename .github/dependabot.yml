@@ -7,7 +7,7 @@ updates:
     # Let a release age before we see it, so a broken or compromised one is
     # flagged first. Security updates skip the cooldown.
     cooldown:
-      default-days: 5
+      default-days: 7
     groups:
       actions:
         patterns:

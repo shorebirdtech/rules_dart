@@ -75,7 +75,7 @@ jobs:
     if: ${{ !cancelled() && contains(fromJSON('["success", "skipped"]'), needs.require-ci.result) }}
     # By tag, not commit: BCR checks the release's attestations with the SLSA
     # verifier, which accepts only a tag ref for the workflow that made them.
-    uses: bazel-contrib/.github/.github/workflows/release_ruleset.yaml@v7.7.0
+    uses: bazel-contrib/.github/.github/workflows/release_ruleset.yaml@v7.7.0 # zizmor: ignore[unpinned-uses] SLSA verifier needs a tag ref
     with:
       release_files: ${{ inputs.release_files }}
       prerelease: false

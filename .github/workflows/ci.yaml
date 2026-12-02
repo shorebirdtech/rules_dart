@@ -22,6 +22,8 @@ concurrency:
   # See https://docs.github.com/en/actions/using-jobs/using-concurrency and https://docs.github.com/en/actions/learn-github-actions/contexts for more info.
   group: concurrency-group::${{ github.workflow }}::${{ github.event.pull_request.number > 0 && format('pr-{0}', github.event.pull_request.number) || github.ref_name }}${{ github.ref_name == 'main' && format('::{0}', github.run_id) || ''}}
   cancel-in-progress: ${{ github.ref_name != 'main' }}
+permissions:
+  contents: read
 jobs:
   # Every job below that runs its own steps has a timeout, one value per kind of
   # job, at about three times its slowest recent run: 15 minutes for checks
@@ -960,7 +962,7 @@ jobs:
           bazelisk-cache: true
           disk-cache: ${{ github.job }}-${{ strategy.job-index }}
           repository-cache: true
-      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1
+      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1.8.1
       - name: pub_archive_links — expect no fetched archive to reach outside its package
         working-directory: e2e/failures/pub_archive_links
         run: dart check.dart
