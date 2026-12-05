@@ -81,3 +81,19 @@ What only one repository needs stays in that repository.
 This repository is public: it names only itself and the public projects it
 depends on or serves, never private ones, and a comment that came from a
 downstream report describes the behaviour, not who reported it.
+
+## Fork and landing
+
+- This is a GitHub fork of aran/rules_dart: pass `-R shorebirdtech/rules_dart` to every `gh` command, or it acts on upstream.
+- A PR lands once a maintainer comments `lgtm`: `gh pr merge <N> -R shorebirdtech/rules_dart --admin --squash --match-head-commit <sha>`. No review bot serves this repo.
+
+## Debugging builds
+
+- An empty `<name>.proj/src` (or any intermediate tree) in `bazel-out` after a cache hit is build-without-the-bytes, not a bug: build with `--remote_download_outputs=all` before rerunning an analyze, format or fix action by hand.
+- A hung `DartModule` action: rerun its command (`bazel aquery 'mnemonic("DartModule", <target>)'`) from the execroot with `--runtime` swapped for a script that tees stdin, then replay the decoded WorkRequests into a bare `kernel_worker --persistent_worker`.
+- A Starlark flag that tools built for exec read needs `scope = "universal"`: Bazel 10 resets default-scope flags in exec.
+- Try a Bazel release candidate locally with `USE_BAZEL_VERSION=last_rc bazel build --lockfile_mode=off //...`.
+
+## Workflow pins
+
+- The `bazel-contrib` reusable workflows in `overhead-publish.yaml` and `overhead-release.yaml` stay on tags, as BCR's SLSA verifier accepts only a tag ref; a SHA-pinning sweep covers step-level `uses:`, not `jobs.<id>.uses`.
